@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI test results</title>
+<meta name="claude:search" content="A searchable library of AI model and hardware test results: coding-agent pass rates, tokens per second on several GPUs and a Mac, agents per card, RAM per thread and power limits. Type in the search box or pick a topic to filter, then open a study to see its setup, tables and limits. Like a small community benchmark leaderboard or lab notebook.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1f8);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#12324f);--bandink:light-dark(#0b1726,#e8f1f8);--org:#ff7a1a;--line:light-dark(#d6e6f2,#24405c);--soft:light-dark(#f2f8fc,#102338);--mute:light-dark(#4a5d72,#a9bccd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.pv{background:var(--org);color:#10223a;font-weight:600;font-size:14px;padding:8px 0}
+.band{background:var(--band);color:var(--bandink);padding:36px 0 30px}
+.band h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.band p{max-width:68ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+.fig b{display:block;font:600 34px/1 Outfit,sans-serif}.fig span{font-size:14px}
+.chart{background:var(--soft);padding:26px 0}
+.chart h2{font-size:24px;margin-bottom:4px}.chart p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.trk{display:grid;gap:3px}
+.r{display:flex;align-items:center;gap:6px}.fill{height:14px;border-radius:3px;background:var(--sky);flex:none}
+.fill.b{background:var(--org)}
+.r i{font-style:normal;font-size:12px;white-space:nowrap}
+.key{font-size:13px;color:var(--mute);margin-top:10px}.key em{font-style:normal;display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 10px}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search]{flex:1 1 260px;font:16px Inter,sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#count{font-size:14px;color:var(--mute)}
+main{padding:20px 0 40px}
+article{border-top:1px solid var(--line);padding:22px 0}
+article h3{font-size:24px;max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13px}
+.tag{padding:3px 10px;border-radius:12px;background:var(--soft)}
+.tag.final{background:#d9f0fc;color:#0b3a57}.tag.running,.tag.held{background:var(--org);color:#10223a}
+.tag.low{border:1px solid var(--org)}
+ul{margin:8px 0;padding-left:20px}li{margin:3px 0;max-width:75ch}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;font-size:14px;margin:8px 0}dt{font-weight:600}dd{margin:0}
+table{border-collapse:collapse;font-size:14px;margin:6px 0 14px}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;background:var(--soft)}
+caption{text-align:left;font-weight:600;padding:6px 0}
+.hold{border-left:4px solid var(--org);padding:6px 12px;background:var(--soft);font-size:14px;margin:8px 0}
+mark{background:#ffd9b8;color:#10223a}
+footer{background:var(--band);color:var(--bandink);padding:26px 0;font-size:14px}footer dl{max-width:900px}footer a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:90px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}.bar{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.cav{background:#fff6d6;color:#3a2d00;border-inline-start:4px solid #c99a00;padding:10px 14px;border-radius:6px;font-size:15px;max-width:70ch}.cnote{font-size:13px;opacity:.85;max-width:70ch}#lchk a{word-break:break-all}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="pv" id="pv" hidden><div class="wrap">Private preview. Not public yet. Publisher name, address and licence are still to be chosen.</div></div>
+<header class="band"><div class="wrap">
+<h1>Free AI test results: what cheap models and modest GPUs really do</h1>
+<p>Coding-agent pass rates, speed on several graphics cards and a Mac, how many agents fit on a card, and the power and memory limits we hit. Each study lists its exact hardware, model file, engine version, settings, run count and limits. Small samples are marked.</p>
+<div class="figs" id="figs"></div>
+<p class="cav" id="cav"></p>
+<p class="cnote" id="cnote"></p>
+</div></header>
+<section class="chart"><div class="wrap">
+<h2>Same 30B model, four machines: speed drops as users pile on</h2>
+<p>Muse-Glimmer 1.5 INT4, 32K context per user, short coding prompt. Slowest user's tokens per second. Dec 24 2026.</p>
+<div class="bars" id="bars"></div>
+<div class="key"><em style="background:var(--sky)"></em>1 user<em style="background:var(--org)"></em>12 users at once</div>
+</div></section>
+<section class="wrap" id="choose-wrap" style="padding:26px 20px 6px"><h2 style="font-size:26px">Pick by job</h2><p style="color:var(--mute);font-size:14px;margin:4px 0 10px">What did best in our tests for each common need: a starting point, not purchasing advice. Open the study for the catch.</p><div class="scroll"><table class="stack" id="choose"><thead><tr><th>If you need</th><th>What did best in our tests</th><th>Main catch</th><th>How sure</th><th>Study</th></tr></thead><tbody></tbody></table></div></section>
+<div class="tools"><div class="wrap">
+<input type="search" id="q" placeholder="Search: R9700, DeepSeek, RAM, Mac, 5060 Ti..." aria-label="Search studies">
+<div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<span id="count" aria-live="polite"></span>
+</div></div>
+<main class="wrap" id="list"><p>Loading studies...</p></main>
+<footer><div class="wrap">
+<p id="disc"></p>
+<p id="notinc"></p>
+<details><summary>Words used here</summary><dl id="gloss"></dl></details>
+<details><summary>Terms and licences we checked</summary><p id="lnote"></p><div class="scroll"><table><thead><tr><th>What</th><th>What we found</th><th>Pages read</th><th>Date</th></tr></thead><tbody id="lchk"></tbody></table></div></details>
+<p id="cite"></p>
+<p id="contact"></p>
+<p>Data: <a href="data.json">data.json</a> and <a href="studies.csv">studies.csv</a>. Licence: <span id="lic"></span>.</p>
+</div></footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,cat='All',q='';
+const hl=(s)=>{const e=esc(s);if(!q)return e;const t=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(t,'gi'),m=>'<mark>'+m+'</mark>')};
+const blob=s=>JSON.stringify(s).toLowerCase();
+const tbl=t=>`<div class="scroll"><table><caption>${hl(t.caption)}</caption><thead><tr>${t.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="name"'}>${hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const card=s=>`<article id="${esc(s.id)}">
+<h3>${hl(s.title)}</h3>
+<div class="meta"><span class="tag">${esc(s.date_note||s.date)}</span><span class="tag">${esc(s.category)}</span><span class="tag ${esc(s.status)}">${s.status==='running'?'Still running: interim':'Final'}</span><span class="tag ${s.confidence==='low'?'low':''}">Confidence: ${esc(s.confidence)}</span>${s.hold?'<span class="tag held">Held back from public</span>':''}</div>
+${s.hold?`<div class="hold"><b>Preview only.</b> ${esc(s.hold)}</div>`:''}
+${s.hold_rows?`<div class="hold"><b>Preview note.</b> ${esc(s.hold_rows)}</div>`:''}
+<p><b>${hl(s.question)}</b></p>
+<ul>${s.answer.map(a=>`<li>${hl(a)}</li>`).join('')}</ul>
+<details${q?' open':''}><summary>Setup, tables and limits</summary>
+<dl>${Object.entries(s.setup).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${hl(v)}</dd>`).join('')}<dt>Review</dt><dd>${hl(s.review)}</dd>${s.confidence_note?`<dt>Confidence</dt><dd>${hl(s.confidence_note)}</dd>`:''}</dl>
+${s.tables.map(tbl).join('')}
+<p><b>Limits</b></p><ul>${s.limits.map(l=>`<li>${hl(l)}</li>`).join('')}</ul>
+</details></article>`;
+const render=()=>{
+ const ql=q.toLowerCase();
+ const xs=D.studies.filter(s=>(cat==='All'||s.category===cat)&&(!ql||blob(s).includes(ql)));
+ document.getElementById('list').innerHTML=xs.length?xs.map(card).join(''):'<p>No study matches. Try a shorter word.</p>';
+ document.getElementById('count').textContent=`${xs.length} of ${D.studies.length} studies`;
+ document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+};
+const bars=()=>{
+ const rows=[['Mac Studio M5 Ultra (Splash)',249,75],['1x Radeon AI PRO R9700 + draft',102,17.7],['2x RTX 5060 Ti 16 GB + draft',90.7,25.0],['Mac Studio M5 Ultra (llama.cpp)',57,18],['Intel Arc Pro B60 24 GB (SYCL)',25.9,18.9]];
+ const mx=249;
+ document.getElementById('bars').innerHTML=rows.map(([n,a,b])=>`<div class="bar"><span>${esc(n)}</span><div class="trk"><div class="r"><div class="fill" style="width:calc((100% - 70px) * ${a/mx})"></div><i>${a} tok/s</i></div><div class="r"><div class="fill b" style="width:calc((100% - 70px) * ${b/mx})"></div><i>${b}</i></div></div></div>`).join('');
+};
+fetch('data.json').then(r=>r.json()).then(d=>{
+ D=d;
+ document.getElementById('pv').hidden=!D.studies.some(s=>s.hold||s.hold_rows);
+ const cats=['All',...new Set(D.studies.map(s=>s.category))];
+ document.getElementById('cats').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+ const fin=D.studies.filter(s=>s.status==='final').length;
+ document.getElementById('figs').innerHTML=[[D.studies.length,'studies'],[fin,'final'],[D.studies.length-fin,'still running'],[D.counts?.machines??'',(D.counts?.machines_label||'machines')],[D.counts?.models??'','models']].map(([n,l])=>`<div class="fig"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+ document.getElementById('disc').textContent=D.disclaimer||'';
+ document.getElementById('cav').textContent=D.caveat_top||'';
+ document.getElementById('cnote').textContent=D.counts_note||'';
+ document.getElementById('lnote').textContent=D.licence_note||'';
+ document.getElementById('lchk').innerHTML=(D.licence_checks||[]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${String(r[2]).split(' ; ').map(u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" rel="noopener">${esc(u.replace('https://',''))}</a>`:esc(u)).join('<br>')}</td><td>${esc(r[3])}</td></tr>`).join('');
+ document.getElementById('notinc').textContent='Not included: '+(D.not_included||[]).join(' ');
+ document.getElementById('lic').textContent=D.license;
+ document.querySelector('#choose tbody').innerHTML=(D.choose||[]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><a href="#${esc(r[4])}">Open</a></td></tr>`).join('');
+ document.getElementById('gloss').innerHTML=(D.glossary||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+ document.getElementById('cite').textContent=D.how_to_cite||'';
+ document.getElementById('contact').textContent=D.contact||'';
+ const go=h=>{if(cat!=='All'||q){cat='All';q='';document.getElementById('q').value='';render()}const el=document.getElementById(h);if(el){el.querySelector('details')?.setAttribute('open','');el.scrollIntoView()}};addEventListener('hashchange',()=>go(location.hash.slice(1)));
+ const h=location.hash.slice(1);
+ render();
+ if(h){const el=document.getElementById(h);if(el){el.querySelector('details')?.setAttribute('open','');el.scrollIntoView()}}
+}).catch(()=>{document.getElementById('list').innerHTML='<p>Could not load the data file.</p>'});
+bars();
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();if(D)render()});
+}
+</script>
+</body>
+</html>
